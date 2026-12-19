@@ -648,7 +648,7 @@ def style_titlebar(title):
 
 
 TITLE = "Centi Wallpapers"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 # Set this to the public GitHub repository that hosts your Releases.
 # Example: "https://api.github.com/repos/yourname/CentiWallpapers/releases/latest"
 UPDATE_RELEASE_API = "https://api.github.com/repos/centigamer926-jpg/centi-wallpaper/releases/latest"

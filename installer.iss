@@ -1,7 +1,7 @@
 ; Centi Wallpapers installer. Build the app first with build_exe.bat.
 ; Compile with Inno Setup 6 (ISCC.exe) on Windows.
 #define MyAppName "Centi Wallpapers"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "Centi"
 #define MyAppExeName "CentiWallpapers.exe"
 
