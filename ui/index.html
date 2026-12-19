@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centi Wallpapers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img class="brand-mark" src="assets/centi-logo.png" alt="Centi logo"><div><b>Centi</b><small>WALLPAPERS</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="Home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-page="Live Wallpapers">▣ <span>Live Wallpapers</span></button>
+      <button class="nav-item" data-page="Anime">◈ <span>Anime</span></button>
+      <button class="nav-item" data-page="Nature">❀ <span>Nature</span></button>
+      <button class="nav-item" data-page="Gaming">🎮 <span>Gaming</span></button>
+      <button class="nav-item" data-page="Abstract">✣ <span>Abstract</span></button>
+      <button class="nav-item" data-page="Favorites">♡ <span>Favorites</span></button>
+      <button class="nav-item" data-page="History">◷ <span>History</span></button>
+    </nav>
+    <div class="sidebar-card"><div class="side-art" id="np-art">影</div><b id="np-title">Keep watching...</b><small id="np-sub">Your next desktop vibe awaits.</small></div>
+    <div class="side-footer"><span class="online-dot dot-ready" id="side-dot"></span> <span id="side-text">All systems ready</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-actions"><button class="text-btn" id="btn-add">＋ <span>Add</span></button><button class="text-btn" id="btn-settings">⚙ <span>Settings</span></button><button class="text-btn" id="btn-about">ⓘ <span>About</span></button></div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-copy"><div class="eyebrow">LIVE WALLPAPERS FOR YOUR DESKTOP</div><h1>Centi <span>Wallpapers</span></h1><h2>Bring your screen<br>to <em>life.</em></h2><p>Discover immersive anime-inspired wallpapers and give your desktop a world of its own.</p><button class="primary" id="explore">▶ &nbsp; Explore wallpapers</button></div>
+      <div class="hero-character has-art" id="hero-art" aria-label="Anime character hero artwork"></div>
+    </section>
+
+    <div class="section-heading"><div><span class="fire">♨</span><h3 id="section-title">Trending Wallpapers</h3></div><div><button class="see-all hidden" id="dl-all">⬇ Download all</button> <button class="see-all" id="see-all">See all →</button></div></div>
+    <section class="wallpaper-grid" id="wallpaper-grid"></section>
+  </main>
+
+  <aside class="preview-panel">
+    <div class="panel-heading"><span>◉</span> Preview <small>LIVE</small></div>
+    <div class="preview-art" id="preview-art"><div class="preview-orb"></div><div class="preview-scene">鳥居</div><div class="preview-label">SELECT A WALLPAPER</div></div>
+    <div class="preview-meta"><div><b id="selected-name">Moonlit Shrine</b><small id="selected-desc">A quiet night beneath the sakura.</small></div><span class="live-pill">● LIVE</span></div>
+    <div class="settings-title">✿ &nbsp; Wallpaper Settings</div>
+    <div class="setting-row"><label for="playback">Playback mode</label><select id="playback"><option>Loop</option><option>Play once</option><option>Shuffle</option></select></div>
+    <div class="setting-row"><label for="quality">Performance</label><select id="quality"><option>High Quality</option><option>Balanced</option><option>Battery Saver</option></select></div>
+    <div class="setting-row"><label for="sound">Background sound</label><label class="switch"><input id="sound" type="checkbox"><span></span></label></div>
+    <button class="apply-btn" id="apply">✓ &nbsp; Apply Wallpaper</button>
+    <button class="favorite-btn" id="favorite">☆ &nbsp; Add to Favorites</button>
+    <div class="row2"><button id="pause">❚❚ &nbsp; Pause</button><button id="stop">■ &nbsp; Stop</button></div>
+    <div class="panel-note" id="status">Ready to set your desktop wallpaper</div>
+  </aside>
+  <footer class="statusbar"><span><i class="online-dot dot-ready" id="dot"></i> <span id="status-text">Ready to set live wallpaper</span></span><span id="stats">CPU: –  |  RAM: –</span></footer>
+</div>
+<div id="ctx" class="ctx hidden"></div>
+<div id="modal" class="modal-back hidden"></div>
+<div id="toast" class="hidden"></div>
+<div id="loading" class="loading-overlay hidden"><div class="loading-box"><div class="loader-ring"></div><h3 id="loading-title">Loading wallpaper</h3><p id="loading-message">Please wait while your wallpaper is being prepared…</p><div class="loading-track"><span id="loading-bar"></span></div></div></div>
+<script src="app.js"></script>
+</body></html>
