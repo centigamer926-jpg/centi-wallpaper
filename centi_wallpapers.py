@@ -1133,7 +1133,16 @@ class Api:
             c.cfg["library"].remove(it)
             save_cfg(c.cfg)
         return c.state()
-
+    def rename(self, iid, name):
+        c = self._c
+        it, name = c.find(iid), (name or "").strip()[:80]
+        if it and name:
+            it["name"] = name
+            cur = c.cfg.get("current")
+            if cur and cur.get("id") == iid:
+                cur["name"] = name  # keeps the "Playing: ..." status text in sync
+            save_cfg(c.cfg)
+        return c.state()
     def toggle_fav(self, iid):
         it = self._c.find(iid)
         if it:

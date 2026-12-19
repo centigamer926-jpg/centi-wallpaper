@@ -190,7 +190,7 @@ function render() {
     <article class="wall-card ${selected === w.id ? "selected" : ""} ${S.playing && S.current === w.id ? "playing" : ""}" data-id="${esc(w.id)}">
       <div class="wall-art ${w.thumb ? "has-thumb" : ""}" style="${artStyle(w)}">${w.thumb ? "" : `<span class="glyph">${esc(w.glyph || GLYPH[w.type])}</span>`}<span class="live-badge">${w.type === "remote" ? badgeText(w) : (S.playing && S.current === w.id ? "● NOW" : "LIVE")}</span></div>
       <div class="wall-info"><div><b title="${esc(w.name)}">${esc(w.name)}</b><small>${esc(w.cat)} · ${TYPE[w.type]}</small></div>
-      ${w.type === "remote" ? "" : `<button class="heart ${w.fav ? "on" : ""}" data-fav="${esc(w.id)}" aria-label="Toggle favorite">${w.fav ? "♥" : "♡"}</button>`}</div>
+            ${w.type === "remote" ? "" : `<div class="card-actions"><button class="heart ${w.fav ? "on" : ""}" data-fav="${esc(w.id)}" aria-label="Toggle favorite">${w.fav ? "♥" : "♡"}</button><button class="dots" data-dots="${esc(w.id)}" aria-label="More options" title="More options">⋮</button></div>`}</div>
     </article>`).join("") ||
     `<p class="empty">${real && !S.library.length ? "✿ Nothing here yet.<br>Press <b>＋ Add</b> to import a video, GIF, image, folder, HTML file or web page." : "No wallpapers found."}</p>`;
   renderPreview();
@@ -309,6 +309,36 @@ function showMenu(items, x, y) {
   m.style.left = Math.min(x, innerWidth - 230) + "px"; m.style.top = Math.min(y, innerHeight - 40 - items.length * 34) + "px";
   m.onclick = e => { const b = e.target.closest("[data-i]"); if (b) { closeMenus(); items[b.dataset.i][1](); } };
 }
+/* ---------- three-dot menu: rename / remove ---------- */
+function openCardMenu(id, btn) {
+  const r = btn.getBoundingClientRect();
+  showMenu([["✎  Rename", () => renameWallpaper(id)], "-", ["✕  Remove from app", () => removeWallpaper(id)]],
+           Math.max(8, r.right - 200), r.bottom + 6);
+}
+function renameWallpaper(id) {
+  const w = byId(id); if (!w) return;
+  openModal(`<h3>Rename wallpaper</h3><p>This only changes the name shown in the app. Your video file is not renamed.</p>
+    <input type="text" id="rename-in" maxlength="80" value="${esc(w.name)}">
+    <div class="actions"><button class="btn" id="m-cancel">Cancel</button><button class="btn go" id="m-ok">Save</button></div>`);
+  const go = async () => {
+    const name = $("#rename-in").value.trim(); closeModal();
+    if (!name || name === w.name) return;
+    if (real) applyState(await api().rename(id, name)); else { w.name = name; render(); }
+  };
+  $("#m-cancel").onclick = closeModal; $("#m-ok").onclick = go;
+  $("#rename-in").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  setTimeout(() => { const i = $("#rename-in"); i.focus(); i.select(); }, 50);
+}
+function removeWallpaper(id) {
+  const w = byId(id); if (!w) return;
+  openModal(`<h3>Remove wallpaper?</h3><p><b>${esc(w.name)}</b> will be removed from Centi Wallpapers. The video file on your PC is not deleted.</p>
+    <div class="actions"><button class="btn" id="m-cancel">Cancel</button><button class="btn go" id="m-ok">Remove</button></div>`);
+  $("#m-cancel").onclick = closeModal;
+  $("#m-ok").onclick = async () => {
+    closeModal();
+    if (real) applyState(await api().remove(id)); else { S.library = S.library.filter(x => x.id !== id); if (selected === id) selected = null; render(); }
+  };
+}
 const need = f => (...a) => real ? f(...a) : toast("Run the Centi Wallpapers app to use this.", 3000);
 
 /* ---------- modals ---------- */
@@ -356,15 +386,16 @@ function hideLoading() { $("#loading").classList.add("hidden"); }
 /* ---------- events ---------- */
 const grid = $("#wallpaper-grid");
 grid.addEventListener("click", e => {
+  const d = e.target.closest("[data-dots]"); if (d) { e.stopPropagation(); return openCardMenu(d.dataset.dots, d); }
   const f = e.target.closest("[data-fav]"); if (f) return toggleFav(f.dataset.fav);
   const c = e.target.closest("[data-id]"); if (c) select(c.dataset.id);
 });
-grid.addEventListener("dblclick", e => { const c = e.target.closest("[data-id]"); if (c && !e.target.closest("[data-fav]")) { select(c.dataset.id); doApply(c.dataset.id); } });
+grid.addEventListener("dblclick", e => { const c = e.target.closest("[data-id]"); if (c && !e.target.closest("[data-fav],[data-dots]")) { select(c.dataset.id); doApply(c.dataset.id); } });
 grid.addEventListener("contextmenu", e => {
   const c = e.target.closest("[data-id]"); if (!c) return; e.preventDefault();
   const id = c.dataset.id; select(id);
   if (byId(id).type === "remote") return showMenu([["⬇  Download & add to library", () => doApply(id)]], e.clientX, e.clientY);
-  showMenu([["▶  Set wallpaper", () => doApply(id)], ["♥  Toggle favorite", () => toggleFav(id)], "-",
+  showMenu([["▶  Set wallpaper", () => doApply(id)], ["♥  Toggle favorite", () => toggleFav(id)], ["✎  Rename", () => renameWallpaper(id)], "-",
     ...CATS.map(k => [`Move to ${k}`, need(async () => { await api().set_category(id, k); byId(id).cat = k; render(); })]), "-",
     ["✕  Remove from library", need(async () => { applyState(await api().remove(id)); })]], e.clientX, e.clientY);
 });
